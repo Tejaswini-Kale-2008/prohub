@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProjectHub - Project Submission Portal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span class="logo-text">ProjectHub</span>
+            </div>
+            <div class="nav-links">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#roles" class="nav-link">Roles</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+            </div>
+            <div class="nav-buttons">
+                <a href="auth.html" class="btn btn-outline">Login</a>
+                <a href="auth.html" class="btn btn-primary">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">Seamless Project Submission Portal</h1>
+                <p class="hero-description">Connect teachers and students. Assign tasks with deadlines. Submit projects
+                    instantly. Grade intelligently. All in one unified platform.</p>
+                <div class="hero-buttons">
+                    <a href="auth.html" class="btn btn-primary btn-large">Get Started Free</a>
+                    <a href="auth.html" class="btn btn-outline btn-large">Sign In</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-card card-1">
+                    <div class="card-header">Submit Project</div>
+                    <div class="card-content">
+                        <div class="dot dot-blue"></div>
+                        <div class="dot dot-cyan"></div>
+                    </div>
+                </div>
+                <div class="floating-card card-2">
+                    <div class="card-header">View Grades</div>
+                    <div class="card-content">
+                        <div class="bar bar-1"></div>
+                        <div class="bar bar-2"></div>
+                    </div>
+                </div>
+                <div class="floating-card card-3">
+                    <div class="card-header">Assign Tasks</div>
+                    <div class="card-content">
+                        <div class="checkbox"></div>
+                        <div class="checkbox"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="section-header">
+            <h2>Powerful Features</h2>
+            <p>Everything you need to manage academic projects efficiently</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                </div>
+                <h3>Instant File Upload</h3>
+                <p>Students submit projects with detailed descriptions and multiple file attachments in seconds</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                    </svg>
+                </div>
+                <h3>Smart Task Management</h3>
+                <p>Teachers create assignments with flexible deadlines and track all submissions in real-time</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                        <path d="M9 9h6v6H9z"></path>
+                    </svg>
+                </div>
+                <h3>Intelligent Grading</h3>
+                <p>Review work, provide feedback, and assign grades with a streamlined interface</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roles Section -->
+    <section id="roles" class="roles">
+        <div class="section-header">
+            <h2>Choose Your Role</h2>
+            <p>Select your portal to get started</p>
+        </div>
+        <div class="roles-grid">
+            <a href="auth.html" class="role-card role-student">
+                <div class="role-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                    </svg>
+                </div>
+                <h3>Student</h3>
+                <p>Submit assignments and track your progress</p>
+                <div class="role-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </div>
+            </a>
+            <a href="auth.html" class="role-card role-teacher">
+                <div class="role-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                </div>
+                <h3>Teacher</h3>
+                <p>Create tasks and evaluate student work</p>
+                <div class="role-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </div>
+            </a>
+            <a href="auth.html" class="role-card role-admin">
+                <div class="role-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                </div>
+                <h3>Admin</h3>
+                <p>Manage users and monitor the system</p>
+                <div class="role-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="section-header">
+            <h2>How It Works</h2>
+        </div>
+        <div class="steps-grid">
+            <div class="step">
+                <div class="step-number">01</div>
+                <h3>Sign Up</h3>
+                <p>Create your account in seconds</p>
+            </div>
+            <div class="step">
+                <div class="step-number">02</div>
+                <h3>Assign Tasks</h3>
+                <p>Set deadlines and distribute work</p>
+            </div>
+            <div class="step">
+                <div class="step-number">03</div>
+                <h3>Submit & Collaborate</h3>
+                <p>Upload projects and communicate</p>
+            </div>
+            <div class="step">
+                <div class="step-number">04</div>
+                <h3>Grade & Track</h3>
+                <p>Evaluate and monitor progress</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="cta-content">
+            <h2>Ready to Transform Your Classroom?</h2>
+            <p>Join thousands of educators and students who are already streamlining their workflow</p>
+            <a href="auth.html" class="btn btn-secondary btn-large">Create Your Account Free</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>ProjectHub &copy; 2024 - Empowering collaborative learning</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <!-- Theme Toggle -->
+    <button id="themeToggle" class="theme-toggle" aria-label="Toggle Theme">
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+    </button>
+    <script src="theme.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard - ProjectHub</title>
+    <link rel="stylesheet" href="dashboard-styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>ProjectHub</h2>
+                <p>Teacher Portal</p>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <span class="icon">📊</span> Dashboard
+                </a>
+                <a href="#" class="nav-item" data-page="create-assignment">
+                    <span class="icon">➕</span> Create Assignment
+                </a>
+                <a href="#" class="nav-item" data-page="my-assignments">
+                    <span class="icon">📋</span> My Assignments
+                </a>
+                <a href="#" class="nav-item" data-page="submissions">
+                    <span class="icon">📥</span> Student Submissions
+                </a>
+                <a href="#" class="nav-item" data-page="grading">
+                    <span class="icon">✏️</span> Grading
+                </a>
+                <a href="#" class="nav-item" data-page="plagiarism">
+                    <span class="icon">🔍</span> Paraphrased Plagiarism
+                </a>
+                <a href="#" class="nav-item" data-page="analytics">
+                    <span class="icon">📈</span> Analytics
+                </a>
+            </nav>
+            <button class="logout-btn" id="logoutBtn">Logout</button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <h1 id="pageTitle">Dashboard</h1>
+                <div class="user-info">
+                    <span id="userName">Welcome, Teacher</span>
+                    <div class="profile-icon">👨‍🏫</div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="content-area">
+                <!-- Dashboard Page -->
+                <div id="dashboard" class="page-content active">
+                    <div class="welcome-section">
+                        <h2>Welcome to Teacher Dashboard!</h2>
+                        <p>Create assignments, review submissions, and grade student work.</p>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">📋</div>
+                            <div class="stat-info">
+                                <h3 id="totalAssignments">0</h3>
+                                <p>Total Assignments</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📥</div>
+                            <div class="stat-info">
+                                <h3 id="totalSubmissions">0</h3>
+                                <p>Student Submissions</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⏳</div>
+                            <div class="stat-info">
+                                <h3 id="pendingGrades">0</h3>
+                                <p>Pending Grades</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">👥</div>
+                            <div class="stat-info">
+                                <h3 id="totalStudents">0</h3>
+                                <p>Active Students</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Create Assignment Page -->
+                <div id="create-assignment" class="page-content">
+                    <h2>Create New Assignment</h2>
+                    <div class="form-container">
+                        <form id="assignmentForm">
+                            <div class="form-group">
+                                <label for="assignmentTitle">Assignment Title</label>
+                                <input type="text" id="assignmentTitle" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="assignmentDescription">Description</label>
+                                <textarea id="assignmentDescription" rows="4" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="assignmentDeadline">Deadline</label>
+                                <input type="datetime-local" id="assignmentDeadline" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="assignmentPoints">Points</label>
+                                <input type="number" id="assignmentPoints" min="0" value="100">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Create Assignment</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- My Assignments Page -->
+                <div id="my-assignments" class="page-content">
+                    <h2>My Assignments</h2>
+                    <div id="assignmentsList" class="list-container">
+                        <p class="empty-message">No assignments created yet.</p>
+                    </div>
+                </div>
+
+                <!-- Submissions Page -->
+                <div id="submissions" class="page-content">
+                    <h2>Student Submissions</h2>
+                    <div id="submissionsList" class="list-container">
+                        <p class="empty-message">No submissions yet.</p>
+                    </div>
+                </div>
+
+                <!-- Grading Page -->
+                <div id="grading" class="page-content">
+                    <h2>Grade Submissions</h2>
+                    <div id="gradingList" class="list-container">
+                        <p class="empty-message">No pending submissions to grade.</p>
+                    </div>
+                </div>
+
+                <!-- Plagiarism Check Page -->
+                <div id="plagiarism" class="page-content">
+                    <h2>Paraphrased Plagiarism Checker</h2>
+                    <p style="color:#a0aec0;margin-bottom:20px;">Review submissions for paraphrased similarities.</p>
+                    <div id="plagiarismList" class="list-container">
+                        <p class="empty-message">No submissions to check.</p>
+                    </div>
+                </div>
+
+                <!-- Analytics Page -->
+                <div id="analytics" class="page-content">
+                    <h2>Analytics</h2>
+                    <div class="analytics-container">
+                        <p>Student performance analytics will be displayed here.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+
+<script type="module" src="teacher-dashboard.js"></script>
+    <!-- Theme Toggle -->
+    <button id="themeToggle" class="theme-toggle" aria-label="Toggle Theme">
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+    </button>
+    <script src="theme.js"></script>
+</body>
+</html>

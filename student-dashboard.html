@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - ProjectHub</title>
+    <link rel="stylesheet" href="dashboard-styles.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>ProjectHub</h2>
+                <p>Student Portal</p>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <span class="icon">📊</span> Dashboard
+                </a>
+                <a href="#" class="nav-item" data-page="assignments">
+                    <span class="icon">📋</span> My Assignments
+                </a>
+                <a href="#" class="nav-item" data-page="submissions">
+                    <span class="icon">📤</span> My Submissions
+                </a>
+                <a href="#" class="nav-item" data-page="grades">
+                    <span class="icon">⭐</span> My Grades
+                </a>
+                <a href="#" class="nav-item" data-page="profile">
+                    <span class="icon">👤</span> Profile
+                </a>
+            </nav>
+            <button class="logout-btn" id="logoutBtn">Logout</button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <h1 id="pageTitle">Dashboard</h1>
+                <div class="user-info">
+                    <span id="userName">Welcome, Student</span>
+                    <div class="profile-icon">👤</div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="content-area">
+                <!-- Dashboard Page -->
+                <div id="dashboard" class="page-content active">
+                    <div class="welcome-section">
+                        <h2>Welcome to Your Dashboard!</h2>
+                        <p>Track your assignments, submit projects, and monitor your grades.</p>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">📋</div>
+                            <div class="stat-info">
+                                <h3 id="assignmentCount">0</h3>
+                                <p>Active Assignments</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📤</div>
+                            <div class="stat-info">
+                                <h3 id="submissionCount">0</h3>
+                                <p>Submissions Made</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⭐</div>
+                            <div class="stat-info">
+                                <h3 id="averageGrade">-</h3>
+                                <p>Average Grade</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⏰</div>
+                            <div class="stat-info">
+                                <h3 id="pendingCount">0</h3>
+                                <p>Pending Grades</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Assignments Page -->
+                <div id="assignments" class="page-content">
+                    <h2>My Assignments</h2>
+
+                    <!-- Submit Project Form -->
+                    <div class="submit-form-container">
+                        <h3>Submit Your Project</h3>
+                        <form id="submitForm" class="submit-form">
+                            <div class="form-group">
+                                <label for="projectAssignment">Select Assignment:</label>
+                                <select id="projectAssignment" name="projectAssignment" required
+                                    style="width:100%; padding:8px 12px; background:rgba(15,15,30,.8); border:1px solid rgba(59,130,246,.25); border-radius:8px; color:#fff; margin-bottom:10px; font-size:14px; box-sizing:border-box;">
+                                    <option value="">Loading assignments...</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="projectName">Project Name:</label>
+                                <input type="text" id="projectName" name="projectName" placeholder="Enter project name"
+                                    required>
+                            </div>
+                            <div class="form-group">
+                                <label for="projectDescription">Description:</label>
+                                <textarea id="projectDescription" name="projectDescription"
+                                    placeholder="Describe your project..." rows="4" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="projectFile">Upload File:</label>
+                                <input type="file" id="projectFile" name="projectFile" required>
+                                <small id="fileInfo"></small>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Submit Project</button>
+                        </form>
+                    </div>
+
+                    <h3 style="margin-top: 2rem;">Available Assignments</h3>
+                    <div id="assignmentsList" class="list-container">
+                        <p class="empty-message">No assignments available yet.</p>
+                    </div>
+                </div>
+
+                <!-- Submissions Page -->
+                <div id="submissions" class="page-content">
+                    <h2>My Submissions</h2>
+                    <div id="submissionsList" class="list-container">
+                        <p class="empty-message">No submissions yet.</p>
+                    </div>
+                </div>
+
+                <!-- Grades Page -->
+                <div id="grades" class="page-content">
+                    <h2>My Grades</h2>
+                    <div id="gradesList" class="list-container">
+                        <p class="empty-message">No grades yet.</p>
+                    </div>
+                </div>
+
+                <!-- Profile Page -->
+                <div id="profile" class="page-content">
+                    <h2>My Profile</h2>
+                    <div class="profile-card">
+                        <div class="profile-content">
+                            <p><strong>Name:</strong> <span id="profileName">-</span></p>
+                            <p><strong>Email:</strong> <span id="profileEmail">-</span></p>
+                            <p><strong>Role:</strong> <span id="profileRole">-</span></p>
+                            <p><strong>Member Since:</strong> <span id="profileDate">-</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+
+
+    <script type="module" src="student-dashboard.js"></script>
+    <!-- Theme Toggle -->
+    <button id="themeToggle" class="theme-toggle" aria-label="Toggle Theme">
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+    </button>
+    <script src="theme.js"></script>
+</body>
+
+</html>

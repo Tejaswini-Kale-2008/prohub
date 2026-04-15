@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | ProjectHub</title>
+    <link rel="stylesheet" href="auth-styles.css">
+</head>
+<body>
+    <div class="auth-container">
+
+        <!-- LOGIN CARD -->
+        <div id="loginCard" class="auth-card">
+            <div class="auth-header">
+                <div class="logo-section">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    <span class="logo-text">ProjectHub</span>
+                </div>
+                <h1>Welcome Back</h1>
+                <p class="auth-subtitle">Sign in to your account to continue</p>
+            </div>
+
+            <div class="role-selector">
+                <label class="role-option"><input type="radio" name="role" value="student" checked><span class="role-label">Student</span></label>
+                <label class="role-option"><input type="radio" name="role" value="teacher"><span class="role-label">Teacher</span></label>
+                <label class="role-option"><input type="radio" name="role" value="admin"><span class="role-label">Admin</span></label>
+            </div>
+
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                        <button type="button" class="toggle-password" onclick="togglePwd('password',this)">
+                            <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-options">
+                    <label class="checkbox"><input type="checkbox"><span>Remember me</span></label>
+                    <a href="#" class="forgot-link">Forgot password?</a>
+                </div>
+                <div id="errorMessage" class="error-message" style="color:#ef4444;margin-bottom:8px;font-size:14px;min-height:20px;"></div>
+                <button type="submit" id="loginBtn" class="btn btn-primary btn-block">Sign In</button>
+            </form>
+
+            <div class="divider"><span>New to ProjectHub?</span></div>
+            <div class="auth-footer">
+                <p>Don't have an account? <a href="#" id="switchToSignup" class="auth-link">Sign Up</a></p>
+            </div>
+        </div>
+
+        <!-- SIGNUP CARD -->
+        <div id="signupCard" class="auth-card auth-card-hidden">
+            <div class="auth-header">
+                <div class="logo-section">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    <span class="logo-text">ProjectHub</span>
+                </div>
+                <h1>Create Account</h1>
+                <p class="auth-subtitle">Join ProjectHub to get started</p>
+            </div>
+
+            <div class="role-selector">
+                <label class="role-option"><input type="radio" name="signupRole" value="student" checked><span class="role-label">Student</span></label>
+                <label class="role-option"><input type="radio" name="signupRole" value="teacher"><span class="role-label">Teacher</span></label>
+                <label class="role-option"><input type="radio" name="signupRole" value="admin"><span class="role-label">Admin</span></label>
+            </div>
+
+            <form id="signupForm" class="auth-form">
+                <div class="form-group">
+                    <label for="fullname">Full Name</label>
+                    <input type="text" id="fullname" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email Address</label>
+                    <input type="email" id="signupEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="signupPassword" placeholder="Min 6 characters" required>
+                        <button type="button" class="toggle-password" onclick="togglePwd('signupPassword',this)">
+                            <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+                        <button type="button" class="toggle-password" onclick="togglePwd('confirmPassword',this)">
+                            <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-options">
+                    <label class="checkbox">
+                        <input type="checkbox" id="termsCheck" required>
+                        <span>I agree to the <a href="#">Terms of Service</a></span>
+                    </label>
+                </div>
+                <div id="signupErrorMessage" class="error-message" style="color:#ef4444;margin-bottom:8px;font-size:14px;min-height:20px;"></div>
+                <button type="submit" id="signupBtn" class="btn btn-primary btn-block">Create Account</button>
+            </form>
+
+            <div class="divider"><span>Already have an account?</span></div>
+            <div class="auth-footer">
+                <p>Have an account? <a href="#" id="switchToLogin" class="auth-link">Sign In</a></p>
+            </div>
+        </div>
+
+    </div><!-- /auth-container -->
+
+    <!-- Password toggle: plain script, works synchronously -->
+    <script>
+        function togglePwd(inputId, btn) {
+            var input = document.getElementById(inputId);
+            input.type = input.type === "password" ? "text" : "password";
+            btn.style.opacity = input.type === "text" ? "0.5" : "1";
+        }
+    </script>
+
+    <!-- Firebase + Auth logic: type=module, placed at END of body so all DOM elements exist -->
+    <script type="module">
+        import { initializeApp }
+            from "https://www.gstatic.com/firebasejs/10.7.2/firebase-app.js";
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword }
+            from "https://www.gstatic.com/firebasejs/10.7.2/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, serverTimestamp }
+            from "https://www.gstatic.com/firebasejs/10.7.2/firebase-firestore.js";
+
+        /* ─── Firebase Init ─── */
+        const app = initializeApp({
+            apiKey:            "AIzaSyAxpHtTopC7tmwyWpOc0pCilGIrKpXl_Vg",
+            authDomain:        "sumbmigo.firebaseapp.com",
+            projectId:         "sumbmigo",
+            storageBucket:     "sumbmigo.firebasestorage.app",
+            messagingSenderId: "417658413866",
+            appId:             "1:417658413866:web:70cd41189bf7667a77f453"
+        });
+        const auth = getAuth(app);
+        const db   = getFirestore(app);
+
+        /* ─── Tiny helpers ─── */
+        const $  = id => document.getElementById(id);
+        const setErr = (id, msg) => { $(id).textContent = msg; };
+        const setBtn = (id, txt, disabled) => { $(id).textContent = txt; $(id).disabled = disabled; };
+
+        function redirect(role) {
+            if      (role === "admin")   location.href = "admin-dashboard.html";
+            else if (role === "teacher") location.href = "teacher-dashboard.html";
+            else                         location.href = "student-dashboard.html";
+        }
+
+        function friendlyError(code) {
+            const map = {
+                "auth/invalid-credential":   "Incorrect email or password.",
+                "auth/wrong-password":        "Incorrect email or password.",
+                "auth/user-not-found":        "No account found with this email.",
+                "auth/email-already-in-use":  "Email already registered. Please sign in.",
+                "auth/invalid-email":         "Please enter a valid email address.",
+                "auth/weak-password":         "Password must be at least 6 characters.",
+                "auth/too-many-requests":     "Too many attempts. Please try again later.",
+                "auth/network-request-failed":"Network error. Check your connection."
+            };
+            return map[code] || "Something went wrong. Please try again.";
+        }
+
+        /* ─── Card switch ─── */
+        $("switchToSignup").addEventListener("click", e => {
+            e.preventDefault();
+            $("loginCard").classList.add("auth-card-hidden");
+            $("signupCard").classList.remove("auth-card-hidden");
+        });
+        $("switchToLogin").addEventListener("click", e => {
+            e.preventDefault();
+            $("signupCard").classList.add("auth-card-hidden");
+            $("loginCard").classList.remove("auth-card-hidden");
+        });
+
+        /* ─── Clear any stale session on page load ─── */
+        localStorage.removeItem("projecthub_session");
+
+        /* ─── LOGIN ─── */
+        $("loginForm").addEventListener("submit", async e => {
+            e.preventDefault();
+            setErr("errorMessage", "");
+
+            const email    = $("email").value.trim();
+            const password = $("password").value;
+            const selectedRole = document.querySelector('input[name="role"]:checked').value;
+
+            if (!email || !password) {
+                setErr("errorMessage", "Please enter your email and password.");
+                return;
+            }
+
+            setBtn("loginBtn", "Signing in…", true);
+            try {
+                const cred = await signInWithEmailAndPassword(auth, email, password);
+                const snap = await getDoc(doc(db, "users", cred.user.uid));
+
+                if (!snap.exists()) {
+                    setErr("errorMessage", "Profile not found. Please sign up first.");
+                    setBtn("loginBtn", "Sign In", false);
+                    return;
+                }
+
+                const profile = snap.data();
+
+                // Role mismatch — show which role this account actually is
+                if (profile.role !== selectedRole) {
+                    setErr("errorMessage",
+                        `⚠️ Wrong role selected! This account is registered as "${profile.role.toUpperCase()}". Please select "${profile.role}" above and try again.`);
+                    setBtn("loginBtn", "Sign In", false);
+                    return;
+                }
+
+                // Save session with role from Firestore (source of truth)
+                localStorage.setItem("projecthub_session", JSON.stringify({
+                    uid:       cred.user.uid,
+                    name:      profile.name || email,
+                    email:     profile.email,
+                    role:      profile.role,
+                    loginTime: Date.now()
+                }));
+
+                redirect(profile.role);
+
+            } catch (err) {
+                setErr("errorMessage", friendlyError(err.code));
+                setBtn("loginBtn", "Sign In", false);
+            }
+        });
+
+        /* ─── SIGN UP ─── */
+        $("signupForm").addEventListener("submit", async e => {
+            e.preventDefault();
+            setErr("signupErrorMessage", "");
+
+            const name     = $("fullname").value.trim();
+            const email    = $("signupEmail").value.trim();
+            const password = $("signupPassword").value;
+            const confirm  = $("confirmPassword").value;
+            const role     = document.querySelector('input[name="signupRole"]:checked').value;
+
+            if (!name)              { setErr("signupErrorMessage", "Please enter your full name."); return; }
+            if (password.length < 6){ setErr("signupErrorMessage", "Password must be at least 6 characters."); return; }
+            if (password !== confirm){ setErr("signupErrorMessage", "Passwords do not match."); return; }
+            if (!$("termsCheck").checked){ setErr("signupErrorMessage", "Please accept the Terms of Service."); return; }
+
+            setBtn("signupBtn", "Creating account…", true);
+            try {
+                const cred = await createUserWithEmailAndPassword(auth, email, password);
+
+                await setDoc(doc(db, "users", cred.user.uid), {
+                    uid:       cred.user.uid,
+                    name:      name,
+                    email:     email,
+                    role:      role,
+                    createdAt: serverTimestamp()
+                });
+
+                localStorage.setItem("projecthub_session", JSON.stringify({
+                    uid:       cred.user.uid,
+                    name:      name,
+                    email:     email,
+                    role:      role,
+                    loginTime: Date.now()
+                }));
+
+                redirect(role);
+
+            } catch (err) {
+                setErr("signupErrorMessage", friendlyError(err.code));
+                setBtn("signupBtn", "Create Account", false);
+            }
+        });
+    </script>
+
+    <!-- Theme Toggle -->
+    <button id="themeToggle" class="theme-toggle" aria-label="Toggle Theme">
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+    </button>
+    <script src="theme.js"></script>
+</body>
+</html>

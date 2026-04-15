@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - ProjectHub</title>
+    <link rel="stylesheet" href="dashboard-styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>ProjectHub</h2>
+                <p>Admin Portal</p>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <span class="icon">📊</span> Dashboard
+                </a>
+                <a href="#" class="nav-item" data-page="users">
+                    <span class="icon">👥</span> Manage Users
+                </a>
+                <a href="#" class="nav-item" data-page="system-logs">
+                    <span class="icon">📋</span> System Logs
+                </a>
+                <a href="#" class="nav-item" data-page="reports">
+                    <span class="icon">📊</span> Reports
+                </a>
+                <a href="#" class="nav-item" data-page="settings">
+                    <span class="icon">⚙️</span> Settings
+                </a>
+            </nav>
+            <button class="logout-btn" id="logoutBtn">Logout</button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <h1 id="pageTitle">Dashboard</h1>
+                <div class="user-info">
+                    <span id="userName">Welcome, Admin</span>
+                    <div class="profile-icon">👨‍💼</div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="content-area">
+                <!-- Dashboard Page -->
+                <div id="dashboard" class="page-content active">
+                    <div class="welcome-section">
+                        <h2>Welcome to Admin Panel!</h2>
+                        <p>Monitor system activity, manage users, and view platform statistics.</p>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">👥</div>
+                            <div class="stat-info">
+                                <h3 id="totalUsers">0</h3>
+                                <p>Total Users</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🎓</div>
+                            <div class="stat-info">
+                                <h3 id="totalStudents">0</h3>
+                                <p>Total Students</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">👨‍🏫</div>
+                            <div class="stat-info">
+                                <h3 id="totalTeachers">0</h3>
+                                <p>Total Teachers</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">👨‍💼</div>
+                            <div class="stat-info">
+                                <h3 id="totalLogins">0</h3>
+                                <p>Total Admin</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Manage Users Page -->
+                <div id="users" class="page-content">
+                    <h2>Manage Users</h2>
+                    <div class="users-toolbar">
+                        <input type="text" id="userSearch" placeholder="Search users by email..." class="search-input">
+                        <select id="roleFilter" class="filter-select">
+                            <option value="">All Roles</option>
+                            <option value="student">Student</option>
+                            <option value="teacher">Teacher</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                    <div id="usersList" class="list-container">
+                        <p class="empty-message">No users found.</p>
+                    </div>
+                </div>
+
+                <!-- System Logs Page -->
+                <div id="system-logs" class="page-content">
+                    <h2>System Logs</h2>
+                    <div id="logsList" class="list-container">
+                        <p class="empty-message">No logs available.</p>
+                    </div>
+                </div>
+
+                <!-- Reports Page -->
+                <div id="reports" class="page-content">
+                    <h2>Reports</h2>
+                    <div class="reports-container">
+                        <p>System reports and analytics will be displayed here.</p>
+                    </div>
+                </div>
+
+                <!-- Settings Page -->
+                <div id="settings" class="page-content">
+                    <h2>System Settings</h2>
+                    <div class="settings-container" id="settingsContainer">
+                        <div class="setting-group">
+                            <h3>Platform Controls</h3>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <strong>Enable New User Registrations</strong>
+                                    <p class="setting-desc">Allow new users to sign up via the auth page.</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="allowRegistrationsToggle">
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <strong>Enable Student Submissions</strong>
+                                    <p class="setting-desc">When disabled, students cannot submit new projects.</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="allowSubmissionsToggle">
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="setting-group">
+                            <h3>Data Management</h3>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <strong>Export Users Data</strong>
+                                    <p class="setting-desc">Download all registered users as a CSV file.</p>
+                                </div>
+                                <button class="ph-btn primary" id="exportUsersBtn">Export Users</button>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <strong>Export Submissions Data</strong>
+                                    <p class="setting-desc">Download all assignments and submissions as a CSV file.</p>
+                                </div>
+                                <button class="ph-btn primary" id="exportSubmissionsBtn">Export Submissions</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+   
+
+<script type="module" src="admin-dashboard.js"></script>
+    <!-- Theme Toggle -->
+    <button id="themeToggle" class="theme-toggle" aria-label="Toggle Theme">
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+    </button>
+    <script src="theme.js"></script>
+</body>
+</html>
